@@ -9,6 +9,7 @@ Skills built and refined through everyday development.
 | Skill | 用途 |
 | --- | --- |
 | [intent-first](skills/intent-first/SKILL.md) | 面向 GPT-6 Astra 与 GPT-6.1 Sol，理解真实意图、减少无谓防御和确认、自然表达并负责完成任务。 |
+| [practical-colleague](skills/practical-colleague/SKILL.md) | 复用已有工具保证与项目事实源，减少重复 hash 和几何后校验，保留实验原始结果并完成用户使用链路。 |
 
 ## 安装
 
@@ -52,3 +53,5 @@ $intent-first 帮我完成这个任务……
 ## 状态
 
 `intent-first` 已通过技能结构校验，包含设计依据与行为评估场景；尚未完成 Astra 与 Sol 的前后对照评测。
+
+`practical-colleague` 可通过 `$practical-colleague` 显式调用；安装时将上述 `--skill intent-first` 替换为 `--skill practical-colleague`。技能结构与场景答复已检查，小样本新旧对照尚未证明稳定提升。
