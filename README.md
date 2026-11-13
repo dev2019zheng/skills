@@ -10,9 +10,38 @@ Skills built and refined through everyday development.
 | --- | --- |
 | [intent-first](skills/intent-first/SKILL.md) | 面向 GPT-6 Astra 与 GPT-6.1 Sol，理解真实意图、减少无谓防御和确认、自然表达并负责完成任务。 |
 
+## 安装
+
+需要已安装 Node.js，并能运行 `npx`。使用 [Skills CLI](https://skills.sh/docs) 安装，可交互选择技能和目标 Agent：
+
+```bash
+npx skills add dev2019zheng/skills
+```
+
+将 `intent-first` 全局安装到本机 Codex，供不同项目使用：
+
+```bash
+npx skills add dev2019zheng/skills --skill intent-first --agent codex --global --yes
+```
+
+如果只希望当前项目使用，在项目目录运行同一命令并去掉 `--global`。
+
+查看仓库提供的技能和本机 Codex 已安装的技能：
+
+```bash
+npx skills add dev2019zheng/skills --list
+npx skills list --global --agent codex
+```
+
+更新已安装的技能：
+
+```bash
+npx skills update intent-first --global --yes
+```
+
 ## 使用
 
-将需要的技能目录复制到你的 Agent 支持的 skills 目录。例如，Codex 用户可以将 `skills/intent-first` 复制到 `~/.codex/skills/intent-first`，然后在会话中使用：
+安装后，在 Codex 的下一轮会话中调用：
 
 ```text
 $intent-first 帮我完成这个任务……
