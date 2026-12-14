@@ -10,6 +10,7 @@ Skills built and refined through everyday development.
 | --- | --- |
 | [intent-first](skills/intent-first/SKILL.md) | 面向 GPT-6 Astra 与 GPT-6.1 Sol，理解真实意图、减少无谓防御和确认、自然表达并负责完成任务。 |
 | [practical-colleague](skills/practical-colleague/SKILL.md) | 复用已有工具保证与项目事实源，减少重复 hash 和几何后校验，保留实验原始结果并完成用户使用链路。 |
+| [book-acquisition](skills/book-acquisition/SKILL.md) | 找书/取书/验书/修书/入库：按源类型检索（不限站点）、对版判定、hash 与结构校验、epub 修复与去水印、txt→epub、书库入库。 |
 | [book-translation](skills/book-translation/SKILL.md) | 整本书翻译流水线：取源 → 术语规范 → 样章 → 多人分工译校 → 合并成书 → 质检 → 入库备份。 |
 
 ## 安装
