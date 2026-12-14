@@ -10,6 +10,7 @@ Skills built and refined through everyday development.
 | --- | --- |
 | [intent-first](skills/intent-first/SKILL.md) | 面向 GPT-6 Astra 与 GPT-6.1 Sol，理解真实意图、减少无谓防御和确认、自然表达并负责完成任务。 |
 | [practical-colleague](skills/practical-colleague/SKILL.md) | 复用已有工具保证与项目事实源，减少重复 hash 和几何后校验，保留实验原始结果并完成用户使用链路。 |
+| [book-translation](skills/book-translation/SKILL.md) | 整本书翻译流水线：取源 → 术语规范 → 样章 → 多人分工译校 → 合并成书 → 质检 → 入库备份。 |
 
 ## 安装
 
@@ -53,5 +54,7 @@ $intent-first 帮我完成这个任务……
 ## 状态
 
 `intent-first` 已通过技能结构校验，包含设计依据与行为评估场景；尚未完成 Astra 与 Sol 的前后对照评测。
+
+`book-translation` 为书稿级流水线，脚本在 `skills/book-translation/scripts/`，依赖 `python3` 与 `pandoc`。
 
 `practical-colleague` 可通过 `$practical-colleague` 显式调用；安装时将上述 `--skill intent-first` 替换为 `--skill practical-colleague`。技能结构与场景答复已检查，小样本新旧对照尚未证明稳定提升。
