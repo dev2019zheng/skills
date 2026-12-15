@@ -1,6 +1,6 @@
 ---
 name: book-translation
-version: 1.0.0
+version: 1.1.0
 description: 整本书翻译流水线（取源 → 术语规范 → 样章 → 多人分工译校 → 合并成书 → 质检 → 入库备份）。当用户要求「把这本书翻译成中文 / 整本译完做成 epub / 翻译并校对 / 建中译本并入库备份」，或需要书稿级术语统一、公式与图注规范、epub 构建与结构质检、翻译团队编排时使用。
 metadata:
   openclaw:
@@ -73,6 +73,18 @@ python3 scripts/build_epub.py --dir . --out dist/book-zh.epub \
 - 显式白名单，**不用通配吞文件**；构建期变换不动源文件（去 `\notag`、脚注加章前缀）。
 - **断言基线**：公式块数、`<math>` 数、图注数、脚注改写数，不符即中止，不产出"看起来对"的包。
 - 坑与参数见 [references/epub-build.md](references/epub-build.md)。
+
+### 4b. 插图（译稿必须有图）
+
+原文有图而译文没有「图 N.M 略」，是交付级缺陷。三条路线按优先级：
+
+1. 作者提供每图单独文件（`fig-N.M.pdf/svg`）→ 直接转 PNG 并映射图号；
+2. 只有交互图/主题命名资源 → 人工建索引表，逐张对应（数量核对不上就放弃这条路）；
+3. 只有成书 PDF → 按图注锚点裁切：`scripts/extract_figures_from_pdf.py`。
+
+裁切后**必做**：重复图检测（md5）、抽 3–5 张目视、体积量化（300 dpi → 调色板 PNG）、
+每张图注前插 `![图 N.M](figures/fig-N.M.png)`、构建加 `--resource-path`、断言 `<img>` 数 == media 数 == 期望张数。
+文字框/表格类"图"抽不到属正常，交付时点名说明。细则与坑见 [references/figures-from-pdf.md](references/figures-from-pdf.md)。
 
 ### 5. 质检与入库
 
